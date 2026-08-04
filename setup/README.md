@@ -7,71 +7,6 @@
 
 The app we're building in this lecture will require a back-end to handle requests from your React app. If you already have the Express API with JWT Authentication template set up, skip to the **Use an existing Express API with JWT Authentication template** section below. Otherwise, start from here and follow the steps to set up your development environment.
 
-### Get the Express API with JWT Authentication template
-
-Open your Terminal application and navigate to your `~/code/ga/lectures/` directory:
-
-```bash
-cd ~/code/ga/lectures/
-```
-
-Clone the Express API with JWT Authentication template from the solution code repo:
-
-```bash
-git clone <solution-code-repo>
-```
-
-Move into the directory you just cloned the template repo into:
-
-```bash
-cd express-api-jwt-auth-template
-```
-
-Install the dependencies:
-
-```bash
-npm i
-```
-
-Open the project in VS Code:
-
-```bash
-code .
-```
-
-Open the built-in terminal in VS Code. You'll need to set up a `.env` file that includes values for the `MONGODB_URI` and `JWT_SECRET` before the app can function. Start by creating the `.env` file:
-
-```bash
-touch .env
-```
-
-Add your MongoDB URI to the `.env` file. It will look similar to the following but with your username, password, and database name:
-
-```plaintext
-MONGODB_URI=mongodb+srv://<username>:<password>@sei-w0kys.azure.mongodb.net/express-api-jwt-auth?retryWrites=true
-```
-
-> ⚠️ If you're unsure where to obtain your MongoDB URI, please refer to the MongoDB Atlas Setup Lab.
-
-On the next line in the `.env` file, add a `JWT_SECRET`:
-
-```plaintext
-JWT_SECRET=your_secure_random_string_here
-```
-
-> ⚠️ Replace `your_secure_random_string_here` with a secure random string of your choice.
-
-You're done! If everything went well, you should be able to run the server with this command:
-
-```bash
-npm run dev
-```
-
-You should see a message that the Express app is ready and that you've connected to a MongoDB database. Troubleshoot any errors before continuing.
-
-Skip to the **Create the React front-end** section below.
-
-### Use an existing Express API with JWT Authentication template
 
 Move into the `~/code/ga/lectures/express-api-jwt-auth-template` directory:
 
@@ -101,17 +36,16 @@ Return to your terminal window, and navigate to your `~/code/ga/lectures` direct
 cd ~/code/ga/lectures
 ```
 
-
 Create a new Vite React application:
 
 ```bash
-npm create vite@latest react-jwt-auth-template -- --template react
+npm create vite@latest react-jwt-authentication-template -- --template react
 ```
 
 Navigate into the project and install its dependencies:
 
 ```bash
-cd react-jwt-auth-template
+cd react-jwt-authentication-template
 npm install
 ```
 
@@ -126,28 +60,6 @@ Open the project directory in VS Code:
 ```bash
 code .
 ```
-
-<!-- ### Configure ESLint
-
-Before we begin, we need to adjust the ESLint configuration. Add the indicated rules to the `rules` object in your `eslint.config.js` file:
-
-```javascript
-    rules: {
-      ...js.configs.recommended.rules,
-      ...react.configs.recommended.rules,
-      ...react.configs['jsx-runtime'].rules,
-      ...reactHooks.configs.recommended.rules,
-      'react/jsx-no-target-blank': 'off',
-      'react-refresh/only-export-components': [
-        'warn',
-        { allowConstantExport: true },
-      ],
-      'react/prop-types': 'off', // add this line
-      'react/no-unescaped-entities': 'off', // add this line
-    },
-```
-
-The first addition prevents warnings if you don't declare types for your props (which we're not), and the second prevents warnings if you use contractions within JSX. -->
 
 ### Add environment variables
 
@@ -165,29 +77,182 @@ VITE_BACK_END_SERVER_URL=http://localhost:3000
 
 Also, add `.env` to the list in your `.gitignore` file so that our local version doesn't travel with the final deployed app.
 
-### Add routing with React Router
+### Clear `App.jsx`
 
-To enable navigation and routing in your React application, you need to integrate React Router. This setup allows your application to handle different URLs and display the appropriate content without reloading the page. Let's change `main.jsx` to the following:
+Open the `App.jsx` file in the `src` directory and replace the contents of it with the following:
 
 ```jsx
-// src/main.jsx
+// src/App.jsx
 
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { BrowserRouter } from 'react-router'
+import Nav from './components/Nav'
 
-// Wrap the App component with the BrowserRouter component to enable
-// enable route handling throughout your application.
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-)
+const App = () => {
+  
+  return (
+    <>
+      <Nav />
+      <h1>Hello, friend!</h1>
+    </>
+  );
+};
+
+export default App
+
 ```
+
+
+### Replace `index.css`
+
+This gives the entire authentication template a clean starting point without doing too much component-specific styling.
+
+```css
+:root {
+  font-family: Inter, system-ui, sans-serif;
+
+  --color-primary: #4f46e5;
+  --color-primary-dark: #4338ca;
+  --color-primary-soft: #e0e7ff;
+  --color-success: #15803d;
+  --color-text: #1f2937;
+  --color-text-light: #6b7280;
+  --color-background: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-border: #d1d5db;
+  --color-error: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+```
+
+The CSS variables will be useful later because your navigation, sign-up form, sign-in form, and buttons can all share the same colors.
+
+## Customizing the Global Styles
+
+### Change the Font
+
+You can use a font from [Google Fonts](https://fonts.google.com/).
+
+For example, add this import at the very top of `index.css`:
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap');
+```
+
+Then replace the font inside `:root`:
+
+```css
+:root {
+  font-family: 'Nunito', sans-serif;
+}
+```
+
+The new font will now be used throughout the application unless a component specifies a different font.
+
+### Change the Color Palette
+
+The CSS variables inside `:root` control the main colors used across the application.
+
+To change the theme, replace these color values. For example, a green theme might use:
+
+```css
+:root {
+  --color-primary: #15803d;
+  --color-primary-dark: #166534;
+  --color-success: #15803d;
+  --color-text: #1f2937;
+  --color-text-light: #6b7280;
+  --color-background: #f0fdf4;
+  --color-surface: #ffffff;
+  --color-border: #bbf7d0;
+  --color-error: #dc2626;
+}
+```
+
+Components can then use the variables instead of repeating color values:
+
+```css
+button {
+  background-color: var(--color-primary);
+}
+
+button:hover {
+  background-color: var(--color-primary-dark);
+}
+```
+
+This makes it much easier to update the entire application later.
+
+### Change the Page Background
+
+The global page background comes from the `body` rule:
+
+```css
+body {
+  background-color: var(--color-background);
+}
+```
+
+You can change the `--color-background` variable or replace this with a gradient - [The CSS Gradient Generator](https://cssgradient.io/) is a quick way to create attractive background gradients for your React app without writing the CSS by hand.
+
+Try replacing `background-color` in `body` with the following:
+
+```css
+body {
+  background: #2A7B9B;
+  background: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+}
+```
+
+### Styles You Should Usually Keep
+
+Some rules are less about appearance and more about making CSS behave consistently:
+
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+```
+
+You should usually keep these rules because they:
+
+* Remove the browser’s default page margin
+* Make element sizing easier to calculate
+* Make the application fill the browser window
+
+The font, colors, background, and other visual choices can be changed without removing these helpful defaults.
+
 
 ### Create a `Nav`
 
@@ -215,30 +280,7 @@ export default Nav
 
 ```
 
-### Clear `App.jsx`
-
-Open the `App.jsx` file in the `src` directory and replace the contents of it with the following:
-
-```jsx
-// src/App.jsx
-
-import Nav from './components/Nav'
-
-const App = () => {
-  
-  return (
-    <>
-      <Nav />
-      <h1>Hello, friend!</h1>
-    </>
-  );
-};
-
-export default App
-
-```
-
-Note that we're importing and using the `Nav` component that we just made in the `App` component.
+**Import and render the `Nav` component that we just made in the `App` component.**
 
 ### Start the development server
 
@@ -270,3 +312,5 @@ git push origin main
 ```
 
 > 🚨 Do not copy the above command. It will not work. Your GitHub username will replace `<github-username>` (including the `<` and `>`) in the URL above.
+
+

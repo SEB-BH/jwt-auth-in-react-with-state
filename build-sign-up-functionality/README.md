@@ -99,6 +99,32 @@ export default App
 
 ### Adding a link to the `/sign-up` route
 
+**Add routing with React Router**
+
+To enable navigation and routing in your React application, you need to integrate React Router. This setup allows your application to handle different URLs and display the appropriate content without reloading the page. Let's change `main.jsx` to the following:
+
+```jsx
+// src/main.jsx
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+import { BrowserRouter } from 'react-router'
+
+// Wrap the App component with the BrowserRouter component to enable
+// enable route handling throughout your application.
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>,
+)
+```
+
+**Add the Sign Up `Link`**
+
 To navigate to the `/sign-up` route, we need to add a link to the `NavBar` component. We can use the `Link` component from `react-router` to create a link to the `/sign-up` route:
 
 ```jsx

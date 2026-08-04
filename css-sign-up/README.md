@@ -12,181 +12,14 @@ The default Vite CSS includes centered content, dark-mode rules, and button styl
 Add a `<main>` around your routes:
 
 ```jsx
-import { Routes, Route } from 'react-router'
-import Nav from './components/Nav'
-import SignUpForm from './pages/SignUpForm'
-import './App.css'
-
-const App = () => {
-  return (
-    <>
-      <Nav />
-
-      <main className="app-main">
-        <Routes>
-          <Route path="/sign-up" element={<SignUpForm />} />
-        </Routes>
-      </main>
-    </>
-  )
-}
-
-export default App
+<main className="app-main">
+  <Routes>
+    <Route path="/sign-up" element={<SignUpForm />} />
+  </Routes>
+</main>
 ```
 
-### 2. Replace `index.css`
-
-This gives the entire authentication template a clean starting point without doing too much component-specific styling.
-
-```css
-:root {
-  font-family: Inter, system-ui, sans-serif;
-
-  --color-primary: #4f46e5;
-  --color-primary-dark: #4338ca;
-  --color-primary-soft: #e0e7ff;
-  --color-success: #15803d;
-  --color-text: #1f2937;
-  --color-text-light: #6b7280;
-  --color-background: #f4f6f8;
-  --color-surface: #ffffff;
-  --color-border: #d1d5db;
-  --color-error: #dc2626;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  min-height: 100vh;
-  margin: 0;
-  background-color: var(--color-background);
-  color: var(--color-text);
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-h1, h2, h3, p {
-  margin-top: 0;
-}
-```
-
-The CSS variables will be useful later because your navigation, sign-up form, sign-in form, and buttons can all share the same colors.
-
-## Customizing the Global Styles
-
-### Change the Font
-
-You can use a font from [Google Fonts](https://fonts.google.com/).
-
-For example, add this import at the very top of `index.css`:
-
-```css
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap');
-```
-
-Then replace the font inside `:root`:
-
-```css
-:root {
-  font-family: 'Nunito', sans-serif;
-}
-```
-
-The new font will now be used throughout the application unless a component specifies a different font.
-
-### Change the Color Palette
-
-The CSS variables inside `:root` control the main colors used across the application.
-
-To change the theme, replace these color values. For example, a green theme might use:
-
-```css
-:root {
-  --color-primary: #15803d;
-  --color-primary-dark: #166534;
-  --color-success: #15803d;
-  --color-text: #1f2937;
-  --color-text-light: #6b7280;
-  --color-background: #f0fdf4;
-  --color-surface: #ffffff;
-  --color-border: #bbf7d0;
-  --color-error: #dc2626;
-}
-```
-
-Components can then use the variables instead of repeating color values:
-
-```css
-button {
-  background-color: var(--color-primary);
-}
-
-button:hover {
-  background-color: var(--color-primary-dark);
-}
-```
-
-This makes it much easier to update the entire application later.
-
-### Change the Page Background
-
-The global page background comes from the `body` rule:
-
-```css
-body {
-  background-color: var(--color-background);
-}
-```
-
-You can change the `--color-background` variable or replace this with a gradient - [The CSS Gradient Generator](https://cssgradient.io/) is a quick way to create attractive background gradients for your React app without writing the CSS by hand.
-
-Try replacing `background-color` in `body` with the following:
-
-```css
-body {
-  background: #2A7B9B;
-  background: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
-}
-```
-
-### Styles You Should Usually Keep
-
-Some rules are less about appearance and more about making CSS behave consistently:
-
-```css
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-}
-```
-
-You should usually keep these rules because they:
-
-* Remove the browser’s default page margin
-* Make element sizing easier to calculate
-* Make the application fill the browser window
-
-The font, colors, background, and other visual choices can be changed without removing these helpful defaults.
-
-### 3. Re-create `App.css`
+### 2. Re-create `App.css`
 
 Import `App.css` into `App.jsx` if you deleted the import.
 
@@ -347,6 +180,5 @@ nav ul {
 
 nav a:hover {
   color: var(--color-primary);
-  /* background-color: var(--color-primary-soft); */
 }
 ```
