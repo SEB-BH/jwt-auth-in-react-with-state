@@ -21,7 +21,7 @@ By the end of this module, students will have constructed a robust authenticatio
 | [Use `localStorage` to Persist Sessions](./use-local-storage-to-persist-sessions/README.md) | Use a JWT in `localStorage` to persist user sessions.|
 | [Build Sign-Out Functionality](./build-sign-out-functionality/README.md)                    | Remove a JWT from `localStorage` to end user sessions.|
 | [Build Sign-In Functionality](./build-sign-in-functionality/README.md)                      | Add sign-in functionality utilizing a JWT in a React application. |
-| [Conditionally Render in a Route](./conditionally-render-in-a-route/README.md)              | Implement a route that displays different components.|
+
 
 
 ## References

@@ -3,8 +3,9 @@
   <span class="subhead">Instructor Guide</span>
 </h1>
 
-Removed the following microlesson and turned it into a lab.
+Removed the following microlessons and turned them into a lab.
 
+| [Conditionally Render in a Route](./conditionally-render-in-a-route/README.md)              | Implement a route that displays different components.|
 | [Make Authenticated Requests](./make-authenticated-requests/README.md)                      | Make authenticated requests to a back-end server with the JWT.|
 
 ## Internal
