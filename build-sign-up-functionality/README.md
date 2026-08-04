@@ -74,7 +74,7 @@ Let's import the `SignUpForm` component into the `App` component and attach it t
 ```jsx
 // src/App.jsx
 
-import { Routes, Route } from 'react-router'; // Import React Router
+import { Routes, Route } from 'react-router' // Import React Router
 
 import Nav from './components/Nav'
 // Import the SignUpForm component
@@ -134,7 +134,7 @@ const isFormValid = () => {
 }
 ```
 
-If the username exists (is filled out) and the password exists (is filled out) and the password field matches the confirmPassword field then the form is considered valid.  Now that we have this functio that returns either true or false we can use it to conditionally disable our submit button:
+If the username exists (is filled out) and the password exists (is filled out) and the password field matches the confirmPassword field then the form is considered valid.  Now that we have this function that returns either true or false we can use it to conditionally disable our submit button:
 
 ```jsx
 <button type="submit" disabled={!isFormValid()}>Sign Up</button>
