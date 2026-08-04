@@ -51,7 +51,7 @@
         },
         {
           "friendlyName": "Store the User in App",
-          "dirName": "the-use-context-hook",
+          "dirName": "store-the-user-in-app",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -170,7 +170,7 @@
         },
         {
           "friendlyName": "Store the User in App",
-          "dirName": "the-use-context-hook",
+          "dirName": "store-the-user-in-app",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
