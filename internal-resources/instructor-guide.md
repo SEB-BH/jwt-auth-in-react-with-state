@@ -3,6 +3,10 @@
   <span class="subhead">Instructor Guide</span>
 </h1>
 
+Removed the following microlesson and turned it into a lab.
+
+| [Make Authenticated Requests](./make-authenticated-requests/README.md)                      | Make authenticated requests to a back-end server with the JWT.|
+
 ## Internal
 
 ### Prerequisites
