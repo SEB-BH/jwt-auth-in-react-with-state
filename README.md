@@ -22,7 +22,7 @@ By the end of this module, students will have constructed a robust authenticatio
 | [Build Sign-Out Functionality](./build-sign-out-functionality/README.md)                    | Remove a JWT from `localStorage` to end user sessions.|
 | [Build Sign-In Functionality](./build-sign-in-functionality/README.md)                      | Add sign-in functionality utilizing a JWT in a React application. |
 | [Conditionally Render in a Route](./conditionally-render-in-a-route/README.md)              | Implement a route that displays different components.|
-| [Make Authenticated Requests](./make-authenticated-requests/README.md)                      | Make authenticated requests to a back-end server with the JWT.|
+<!-- | [Make Authenticated Requests](./make-authenticated-requests/README.md)                      | Make authenticated requests to a back-end server with the JWT.| -->
 
 ## References
 
